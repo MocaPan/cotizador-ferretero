@@ -1,0 +1,58 @@
+{
+  "name": "crr-cotizaciones",
+  "version": "1.1.0",
+  "description": "Comparador y cotizador ferretero en tiempo real (Construplaza, EPA, El Lagar)",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:electron && npm run build:renderer",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "dev": "npm run build:electron && concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win",
+    "test": "vitest run"
+  },
+  "build": {
+    "appId": "com.crr.cotizaciones",
+    "productName": "CRR Cotizaciones",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "logo.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "electron-log": "^5.4.4",
+    "exceljs": "^4.4.0",
+    "fuse.js": "^7.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
