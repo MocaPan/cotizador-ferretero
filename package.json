@@ -1,6 +1,6 @@
 {
   "name": "crr-cotizaciones",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Comparador y cotizador ferretero en tiempo real (Construplaza, EPA, El Lagar)",
   "main": "dist/main/main.js",
   "scripts": {
@@ -21,6 +21,13 @@
     "directories": {
       "output": "release"
     },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "MocaPan",
+        "repo": "cotizador-ferretero"
+      }
+    ],
     "files": [
       "dist/**/*",
       "logo.ico",
@@ -50,6 +57,7 @@
   "dependencies": {
     "axios": "^1.22.0",
     "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.11",
     "exceljs": "^4.4.0",
     "fuse.js": "^7.5.0",
     "react": "^19.3.1",
