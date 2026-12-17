@@ -53,3 +53,8 @@ npm run dist
 - **Electron** + **React** + **TypeScript** + **Vite**
 - **Fuse.js** (búsqueda difusa), **Axios** (conectores HTTP), **ExcelJS** (exportación `.xlsx`)
 - **Vitest** (pruebas automatizadas) y **electron-builder** (empaquetado Windows)
+
+## Hoja de ruta
+
+- Ampliar los tipos de filtro disponibles para refinar los resultados de búsqueda.
+- Seguir fortaleciendo el normalizador (`productNormalizer`) y el motor de cruce (`ProductMatcher`) para cubrir nuevos casos borde y reducir falsos positivos.
